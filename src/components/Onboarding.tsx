@@ -83,6 +83,7 @@ const STEPS: StepConfig[] = [
   },
 ];
 
+const ABOUT = -1;
 const WELCOME = 0;
 const DONE = STEPS.length + 1;
 const INTRO = DONE + 1;
@@ -95,8 +96,10 @@ const secondaryButton =
 export function Onboarding({ data }: { data: AppData }) {
   const hasSavedLists =
     data.lifeTasks.length + data.recoveryActivities.length + data.energyDrains.length + data.todos.length > 0;
-  // Someone coming back to edit skips the welcome.
-  const [step, setStep] = useState(hasSavedLists ? 1 : WELCOME);
+  // First-timers start with the app intro; someone coming back to edit skips ahead.
+  const [step, setStep] = useState(
+    hasSavedLists ? 1 : data.introDone ? WELCOME : ABOUT,
+  );
   const headingRef = useRef<HTMLHeadingElement>(null);
   const isFirstRender = useRef(true);
 
@@ -118,6 +121,55 @@ export function Onboarding({ data }: { data: AppData }) {
     </button>
   );
 
+  if (step === ABOUT) {
+    return (
+      <div className="space-y-10">
+        <header className="space-y-3">
+          <h1 ref={headingRef} tabIndex={-1} className="text-3xl font-semibold outline-none">
+            Welcome to AuDHD Companion
+          </h1>
+          <p className="text-lg text-muted">
+            A companion for the good days and the hard days, built around ideas from{" "}
+            <cite>The AuDHD Survival System</cite> by Sage Collins.
+          </p>
+        </header>
+
+        <section className="space-y-2">
+          <h2 className="text-xl font-semibold">The idea</h2>
+          <p>
+            Energy and executive function come and go. Some days, or parts of days, you can get
+            things done. Other times you&apos;re running on empty and just need to get through.
+            That&apos;s not a failure. It&apos;s how a lot of AuDHD brains work.
+          </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-xl font-semibold">How the app works</h2>
+          <ol className="list-decimal space-y-2 pl-6">
+            <li>
+              On days with energy, you set up a care kit: the bare minimum to keep going, what
+              helps you recover, and decisions made ahead of time.
+            </li>
+            <li>On hard days, the app gets quiet and simply shows you what you packed.</li>
+            <li>No due dates, no streaks, and nothing that nags.</li>
+          </ol>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-xl font-semibold">Your information stays with you</h2>
+          <p>
+            Everything you enter is saved in this browser on this device. There&apos;s no account
+            and nothing is sent anywhere.
+          </p>
+        </section>
+
+        <button type="button" onClick={() => setStep(WELCOME)} className={primaryButton}>
+          Next
+        </button>
+      </div>
+    );
+  }
+
   if (step === WELCOME) {
     return (
       <div className="space-y-8">
@@ -134,6 +186,11 @@ export function Onboarding({ data }: { data: AppData }) {
           <button type="button" onClick={() => setStep(1)} className={primaryButton}>
             Let&apos;s start
           </button>
+          {!isEditing && (
+            <button type="button" onClick={() => setStep(ABOUT)} className={secondaryButton}>
+              Back
+            </button>
+          )}
           {exitButton}
         </div>
       </div>
