@@ -6,6 +6,7 @@ import type { OnboardingStep } from '@/lib/onboardingSteps';
 import type { AppData } from '@/lib/types';
 import { ListStep } from './ListStep';
 import { QuoteCard } from './QuoteCard';
+import { InfoDialog } from './InfoDialog';
 import type { Quote } from '@/data/quotes';
 
 interface StepConfig {
@@ -29,14 +30,6 @@ const STEPS: StepConfig[] = [
     quote: { text: 'Instead of asking, “What should I do every day?”  try asking a different question:  “What is the least I need to do to stay okay?”', author: 'Sage Collins', source: 'The AuDHD Survival System' },
   },
   {
-    key: 'recoveryActivities',
-    title: 'What helps you recover',
-    description: 'Pick what tends to recharge you. Survival mode will remind you of these.',
-    suggestions: ['Lie down somewhere quiet', 'Take a nap', 'Warm shower or bath', 'Listen to familiar music', 'Watch a comfort show', 'Weighted blanket', 'Time with a pet', 'Sit outside'],
-    inputLabel: 'Add your own',
-    placeholder: 'e.g. Play a cozy game',
-  },
-  {
     key: 'todos',
     title: 'Things to get to sometime',
     description: 'Start your to-do list with anything on your mind. No due dates. On functional days, the app will suggest a few.',
@@ -55,8 +48,7 @@ const STEP_INDEX: Record<OnboardingStep, number> = {
   about: ABOUT,
   welcome: WELCOME,
   'life-tasks': 1,
-  recovery: 2,
-  todos: 3,
+  todos: 2,
   summary: DONE,
   modes: INTRO,
 };
@@ -76,7 +68,7 @@ const secondaryButton = 'min-h-12 rounded-full border-2 border-line px-6 font-se
 const textOnly = 'underline hover:text-accent hover:cursor-pointer';
 
 export function Onboarding({ data, initialStep, firstTime, onFinish }: OnboardingProps) {
-  const hasSavedLists = data.lifeTasks.length + data.recoveryActivities.length + data.todos.length > 0;
+  const hasSavedLists = data.lifeTasks.length + data.todos.length > 0;
   // First-timers start with the app intro; someone coming back to edit skips ahead.
   const [step, setStep] = useState(() => {
     if (initialStep) return STEP_INDEX[initialStep];
@@ -130,7 +122,18 @@ export function Onboarding({ data, initialStep, firstTime, onFinish }: Onboardin
 
         <section className='space-y-2'>
           <h2 className='text-2xl'>How it works</h2>
-          <p>The app has two modes, Functional and Survival. You&apos;ll start by filling out some information to populate these. We&apos;ll call it your Care Kit.</p>
+          <p>The app has two modes, Functional and Survival, that you&apos;ll switch between based on whichever mode you feel you are in. You&apos;ll start by filling out some information to populate these. We&apos;ll call it your Care Kit.</p>
+
+          <InfoDialog triggerLabel="How do I tell which mode I'm in?" title="How do I tell which mode I'm in?">
+            <p>You don&apos;t need a complicated assessment. You can usually tell by asking a few simple questions:</p>
+            <ul>
+              <li>Does starting feel possible or forced?</li>
+              <li>How much effort does thinking require right now?</li>
+              <li>How much tolerance do I have for noise, people, and friction?</li>
+            </ul>
+            <p>If everything feels heavy, you&apos;re likely in survival mode. If there&apos;s some flexibility, you&apos;re probably in functioning mode.</p>
+            <cite>Collins, Sage. The AuDHD Survival System: Simple Daily Structures for Task Paralysis, Burnout, and Overwhelm (p. 32). (Function). Kindle Edition.</cite>
+          </InfoDialog>
         </section>
 
         <button type='button' onClick={() => setStep(WELCOME)} className={primaryButton}>
@@ -152,7 +155,7 @@ export function Onboarding({ data, initialStep, firstTime, onFinish }: Onboardin
           <h1 ref={headingRef} tabIndex={-1} className='text-3xl font-semibold outline-none'>
             Let&apos;s pack your care kit
           </h1>
-          <p className='text-lg text-muted'>On a good day, you can set things up so hard days take less thinking. Otherwise known as &ldquo;Designing for low capacity days&rdquo;. It only takes a few minutes to start. There are three short lists, and you can skip any of them and fill it in later.</p>
+          <p className='text-lg text-muted'>On a good day, you can set things up so hard days take less thinking. Otherwise known as &ldquo;Designing for low capacity days&rdquo;. It only takes a few minutes to start. There are two short lists, and you can skip any of them and fill it in later.</p>
         </header>
         <div className='flex flex-wrap gap-3'>
           <button type='button' onClick={() => setStep(1)} className={primaryButton}>
@@ -215,7 +218,6 @@ export function Onboarding({ data, initialStep, firstTime, onFinish }: Onboardin
   if (step === DONE) {
     const counts = [
       { label: 'bare-minimum tasks', count: data.lifeTasks.length },
-      { label: 'recovery activities', count: data.recoveryActivities.length },
       { label: 'to-dos', count: data.todos.length },
     ];
     return (

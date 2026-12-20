@@ -27,7 +27,7 @@ Then open http://localhost:3000.
 - `src/components/Onboarding.tsx` — first-run care kit setup (each step skippable)
 - `src/components/ListStep.tsx` — pick-or-type list editor used by onboarding
 - `src/app/dev/onboarding/` — dev-only preview of any setup step: `/dev/onboarding?step=about` (add `&as=editing` for the editing view)
-- `src/components/EnergyDrainsEditor.tsx` — optional energy drains list at `/energy-drains`, linked from functional home
+- `src/components/OptionalListEditor.tsx` — page for an optional list; used by `/recovery` (RecoveryEditor) and `/energy-drains` (EnergyDrainsEditor), linked from functional home
 - `src/components/QuoteCard.tsx` — quote card: a specific quote, or a random one from `src/data/quotes.ts`
 
 ## Build order

@@ -5,8 +5,25 @@ import { setOnboardingComplete } from "@/lib/store";
 import type { AppData } from "@/lib/types";
 import { QuoteCard } from "./QuoteCard";
 
+const cardButton =
+  "inline-flex min-h-11 items-center rounded-full border-2 border-accent px-5 font-semibold outline-offset-4 focus-visible:outline-3 focus-visible:outline-fg";
+
+/** Card for a list that's filled in optionally on its own page. */
+function OptionalListCard({ title, body, count, href, noun }: { title: string; body: string; count: number; href: string; noun: string }) {
+  return (
+    <li className="space-y-3 rounded-xl border border-line bg-card p-5">
+      <h2 className="text-lg font-semibold">{title}</h2>
+      <p className="text-muted">{body}</p>
+      {count > 0 && <p className="text-sm text-muted">{count} saved</p>}
+      <Link href={href} className={cardButton}>
+        {count > 0 ? `Edit ${noun}` : `Add ${noun}`}
+      </Link>
+    </li>
+  );
+}
+
 export function FunctionalHome({ data }: { data: AppData }) {
-  const careKitCount = data.lifeTasks.length + data.recoveryActivities.length;
+  const careKitCount = data.lifeTasks.length + data.todos.length;
   const openTodos = data.todos.filter((todo) => !todo.done).length;
 
   return (
@@ -24,30 +41,31 @@ export function FunctionalHome({ data }: { data: AppData }) {
         <li className="space-y-3 rounded-xl border border-line bg-card p-5">
           <h2 className="text-lg font-semibold">Set up your care kit</h2>
           <p className="text-muted">
-            Your bare-minimum tasks, what helps you recover, and your to-dos.
+            Your bare-minimum tasks and your to-dos.
           </p>
           {careKitCount > 0 && <p className="text-sm text-muted">{careKitCount} saved</p>}
           <button
             type="button"
             onClick={() => setOnboardingComplete(false)}
-            className="min-h-11 rounded-full border-2 border-accent px-5 font-semibold outline-offset-4 focus-visible:outline-3 focus-visible:outline-fg"
+            className={cardButton}
           >
             {careKitCount > 0 ? "Edit care kit" : "Start setup"}
           </button>
         </li>
-        <li className="space-y-3 rounded-xl border border-line bg-card p-5">
-          <h2 className="text-lg font-semibold">Energy drains</h2>
-          <p className="text-muted">Optional. Note what wears you down so you can plan around it.</p>
-          {data.energyDrains.length > 0 && (
-            <p className="text-sm text-muted">{data.energyDrains.length} saved</p>
-          )}
-          <Link
-            href="/energy-drains"
-            className="inline-flex min-h-11 items-center rounded-full border-2 border-accent px-5 font-semibold outline-offset-4 focus-visible:outline-3 focus-visible:outline-fg"
-          >
-            {data.energyDrains.length > 0 ? "Edit energy drains" : "Add energy drains"}
-          </Link>
-        </li>
+        <OptionalListCard
+          title="What helps you recover"
+          body="Optional. Pick what recharges you, and survival mode will show it on hard days."
+          count={data.recoveryActivities.length}
+          href="/recovery"
+          noun="recovery activities"
+        />
+        <OptionalListCard
+          title="Energy drains"
+          body="Optional. Note what wears you down so you can plan around it."
+          count={data.energyDrains.length}
+          href="/energy-drains"
+          noun="energy drains"
+        />
         <li className="space-y-2 rounded-xl border border-line bg-card p-5">
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="text-lg font-semibold">To-do list</h2>

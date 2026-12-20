@@ -7,7 +7,6 @@ export const ONBOARDING_STEPS = [
   "about",
   "welcome",
   "life-tasks",
-  "recovery",
   "todos",
   "summary",
   "modes",
