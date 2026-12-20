@@ -9,6 +9,7 @@ import {
   finishOnboarding,
   type ItemListKey,
 } from "@/lib/store";
+import type { OnboardingStep } from "@/lib/onboardingSteps";
 import type { AppData } from "@/lib/types";
 import { ListStep } from "./ListStep";
 
@@ -87,19 +88,6 @@ const ABOUT = -1;
 const WELCOME = 0;
 const DONE = STEPS.length + 1;
 const INTRO = DONE + 1;
-
-/** Named steps, used by the dev preview page to jump straight to one. */
-export const ONBOARDING_STEPS = [
-  "about",
-  "welcome",
-  "life-tasks",
-  "recovery",
-  "energy-drains",
-  "todos",
-  "summary",
-  "modes",
-] as const;
-export type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
 
 const STEP_INDEX: Record<OnboardingStep, number> = {
   about: ABOUT,

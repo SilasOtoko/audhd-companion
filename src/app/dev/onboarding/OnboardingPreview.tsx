@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Onboarding, ONBOARDING_STEPS, type OnboardingStep } from "@/components/Onboarding";
+import { Onboarding } from "@/components/Onboarding";
+import { ONBOARDING_STEPS, type OnboardingStep } from "@/lib/onboardingSteps";
 import { useAppData } from "@/lib/store";
 
 export function OnboardingPreview({ step, firstTime }: { step: OnboardingStep; firstTime: boolean }) {

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { ONBOARDING_STEPS, type OnboardingStep } from "@/components/Onboarding";
+import { isOnboardingStep } from "@/lib/onboardingSteps";
 import { OnboardingPreview } from "./OnboardingPreview";
 
 /**
@@ -12,10 +12,7 @@ export default async function OnboardingPreviewPage({ searchParams }: PageProps<
   if (process.env.NODE_ENV !== "development") notFound();
 
   const params = await searchParams;
-  const requested = typeof params.step === "string" ? params.step : "about";
-  const step: OnboardingStep = ONBOARDING_STEPS.includes(requested as OnboardingStep)
-    ? (requested as OnboardingStep)
-    : "about";
+  const step = isOnboardingStep(params.step) ? params.step : "about";
   const firstTime = params.as !== "editing";
 
   return <OnboardingPreview step={step} firstTime={firstTime} />;
