@@ -8,7 +8,6 @@ export const ONBOARDING_STEPS = [
   "welcome",
   "life-tasks",
   "recovery",
-  "energy-drains",
   "todos",
   "summary",
   "modes",

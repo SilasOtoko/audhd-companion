@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { setOnboardingComplete } from "@/lib/store";
 import type { AppData } from "@/lib/types";
 import { QuoteCard } from "./QuoteCard";
 
 export function FunctionalHome({ data }: { data: AppData }) {
-  const careKitCount = data.lifeTasks.length + data.recoveryActivities.length + data.energyDrains.length;
+  const careKitCount = data.lifeTasks.length + data.recoveryActivities.length;
   const openTodos = data.todos.filter((todo) => !todo.done).length;
 
   return (
@@ -23,7 +24,7 @@ export function FunctionalHome({ data }: { data: AppData }) {
         <li className="space-y-3 rounded-xl border border-line bg-card p-5">
           <h2 className="text-lg font-semibold">Set up your care kit</h2>
           <p className="text-muted">
-            Your bare-minimum tasks, what helps you recover, what drains you, and your to-dos.
+            Your bare-minimum tasks, what helps you recover, and your to-dos.
           </p>
           {careKitCount > 0 && <p className="text-sm text-muted">{careKitCount} saved</p>}
           <button
@@ -33,6 +34,19 @@ export function FunctionalHome({ data }: { data: AppData }) {
           >
             {careKitCount > 0 ? "Edit care kit" : "Start setup"}
           </button>
+        </li>
+        <li className="space-y-3 rounded-xl border border-line bg-card p-5">
+          <h2 className="text-lg font-semibold">Energy drains</h2>
+          <p className="text-muted">Optional. Note what wears you down so you can plan around it.</p>
+          {data.energyDrains.length > 0 && (
+            <p className="text-sm text-muted">{data.energyDrains.length} saved</p>
+          )}
+          <Link
+            href="/energy-drains"
+            className="inline-flex min-h-11 items-center rounded-full border-2 border-accent px-5 font-semibold outline-offset-4 focus-visible:outline-3 focus-visible:outline-fg"
+          >
+            {data.energyDrains.length > 0 ? "Edit energy drains" : "Add energy drains"}
+          </Link>
         </li>
         <li className="space-y-2 rounded-xl border border-line bg-card p-5">
           <div className="flex items-baseline justify-between gap-3">
