@@ -18,6 +18,8 @@ export interface PreDecision extends Item {
 export interface AppData {
   version: 1;
   mode: Mode;
+  /** True once the person finishes or skips the care kit setup. */
+  onboardingComplete: boolean;
   /** Minimum viable life tasks: the bare minimum for a survival day. */
   lifeTasks: Item[];
   /** Which life tasks were checked off, and on which day. Resets each day. */

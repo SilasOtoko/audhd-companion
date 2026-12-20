@@ -3,6 +3,7 @@
 import { useAppData } from "@/lib/store";
 import { FunctionalHome } from "./FunctionalHome";
 import { ModeToggle } from "./ModeToggle";
+import { Onboarding } from "./Onboarding";
 import { SurvivalHome } from "./SurvivalHome";
 
 export function AppShell() {
@@ -17,7 +18,13 @@ export function AppShell() {
         {data.mode === "survival" ? "Survival mode is on" : "Functional mode is on"}
       </p>
       <main className="mx-auto max-w-2xl px-5 pt-12 pb-40">
-        {data.mode === "survival" ? <SurvivalHome data={data} /> : <FunctionalHome data={data} />}
+        {data.mode === "survival" ? (
+          <SurvivalHome data={data} />
+        ) : data.onboardingComplete ? (
+          <FunctionalHome data={data} />
+        ) : (
+          <Onboarding data={data} />
+        )}
       </main>
       <ModeToggle mode={data.mode} />
     </div>

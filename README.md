@@ -24,12 +24,14 @@ Then open http://localhost:3000.
 - `src/components/ModeToggle.tsx` — the one-tap mode switch
 - `src/components/SurvivalHome.tsx` — survival mode screen
 - `src/components/FunctionalHome.tsx` — functional mode home
+- `src/components/Onboarding.tsx` — first-run care kit setup (each step skippable)
+- `src/components/ListStep.tsx` — pick-or-type list editor used by onboarding
 
 ## Build order
 
 1. ~~Scaffold, browser storage~~
 2. ~~Mode switch and the two layouts~~
 3. ~~Survival mode screen~~
-4. Setup pages: life tasks, recovery activities, energy drains, first to-do list
+4. ~~Onboarding: life tasks, recovery activities, energy drains, first to-do list (skippable)~~
 5. Gentle to-do list with the suggestion screen and shuffle
 6. Pre-decisions, shown on the survival screen

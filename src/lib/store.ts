@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import type { AppData, Mode } from "./types";
+import type { AppData, Item, Mode } from "./types";
 
 /**
  * Everything lives in the browser on this device (localStorage).
@@ -17,6 +17,7 @@ export function defaultData(): AppData {
   return {
     version: 1,
     mode: "functional",
+    onboardingComplete: false,
     lifeTasks: [],
     lifeTaskChecks: { date: todayKey(), doneIds: [] },
     recoveryActivities: [],
@@ -98,4 +99,35 @@ export function toggleLifeTask(id: string) {
     const doneIds = done.includes(id) ? done.filter((d) => d !== id) : [...done, id];
     return { ...data, lifeTaskChecks: { date: todayKey(), doneIds } };
   });
+}
+
+export type ItemListKey = "lifeTasks" | "recoveryActivities" | "energyDrains";
+
+function newId(): string {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+export function addItem(key: ItemListKey, label: string) {
+  const item: Item = { id: newId(), label };
+  updateData((data) => ({ ...data, [key]: [...data[key], item] }));
+}
+
+export function removeItem(key: ItemListKey, id: string) {
+  updateData((data) => ({ ...data, [key]: data[key].filter((item) => item.id !== id) }));
+}
+
+export function addTodo(label: string) {
+  updateData((data) => ({
+    ...data,
+    todos: [...data.todos, { id: newId(), label, done: false, createdAt: new Date().toISOString() }],
+  }));
+}
+
+export function removeTodo(id: string) {
+  updateData((data) => ({ ...data, todos: data.todos.filter((todo) => todo.id !== id) }));
+}
+
+export function setOnboardingComplete(onboardingComplete: boolean) {
+  updateData((data) => ({ ...data, onboardingComplete }));
 }

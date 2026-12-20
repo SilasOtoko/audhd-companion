@@ -1,25 +1,11 @@
 "use client";
 
+import { setOnboardingComplete } from "@/lib/store";
 import type { AppData } from "@/lib/types";
 
 export function FunctionalHome({ data }: { data: AppData }) {
-  const sections = [
-    {
-      title: "Set up your care kit",
-      body: "Choose your bare-minimum life tasks, what helps you recover, and what drains your energy.",
-      count: data.lifeTasks.length + data.recoveryActivities.length + data.energyDrains.length,
-    },
-    {
-      title: "To-do list",
-      body: "Things to get to sometime. No due dates, just a few you could grab today.",
-      count: data.todos.filter((todo) => !todo.done).length,
-    },
-    {
-      title: "Pre-decisions",
-      body: "Decide now so survival days don't have to, like what you'll eat.",
-      count: data.preDecisions.length,
-    },
-  ];
+  const careKitCount = data.lifeTasks.length + data.recoveryActivities.length + data.energyDrains.length;
+  const openTodos = data.todos.filter((todo) => !todo.done).length;
 
   return (
     <div className="space-y-10">
@@ -31,16 +17,35 @@ export function FunctionalHome({ data }: { data: AppData }) {
       </header>
 
       <ul className="grid gap-4 sm:grid-cols-2">
-        {sections.map((section) => (
-          <li key={section.title} className="space-y-2 rounded-xl border border-line bg-card p-5">
-            <div className="flex items-baseline justify-between gap-3">
-              <h2 className="text-lg font-semibold">{section.title}</h2>
-              <span className="text-sm text-muted">Coming soon</span>
-            </div>
-            <p className="text-muted">{section.body}</p>
-            {section.count > 0 && <p className="text-sm text-muted">{section.count} saved</p>}
-          </li>
-        ))}
+        <li className="space-y-3 rounded-xl border border-line bg-card p-5">
+          <h2 className="text-lg font-semibold">Set up your care kit</h2>
+          <p className="text-muted">
+            Your bare-minimum tasks, what helps you recover, what drains you, and your to-dos.
+          </p>
+          {careKitCount > 0 && <p className="text-sm text-muted">{careKitCount} saved</p>}
+          <button
+            type="button"
+            onClick={() => setOnboardingComplete(false)}
+            className="min-h-11 rounded-full border-2 border-accent px-5 font-semibold outline-offset-4 focus-visible:outline-3 focus-visible:outline-fg"
+          >
+            {careKitCount > 0 ? "Edit care kit" : "Start setup"}
+          </button>
+        </li>
+        <li className="space-y-2 rounded-xl border border-line bg-card p-5">
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-lg font-semibold">To-do list</h2>
+            <span className="text-sm text-muted">Coming soon</span>
+          </div>
+          <p className="text-muted">Things to get to sometime. No due dates, just a few you could grab today.</p>
+          {openTodos > 0 && <p className="text-sm text-muted">{openTodos} saved</p>}
+        </li>
+        <li className="space-y-2 rounded-xl border border-line bg-card p-5">
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-lg font-semibold">Pre-decisions</h2>
+            <span className="text-sm text-muted">Coming soon</span>
+          </div>
+          <p className="text-muted">Decide now so survival days don&apos;t have to, like what you&apos;ll eat.</p>
+        </li>
       </ul>
     </div>
   );
