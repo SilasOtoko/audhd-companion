@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { isOnboardingStep } from "@/lib/onboardingSteps";
+import { Suspense } from "react";
 import { OnboardingPreview } from "./OnboardingPreview";
 
 /**
@@ -7,13 +7,15 @@ import { OnboardingPreview } from "./OnboardingPreview";
  *   /dev/onboarding                         the app intro page
  *   /dev/onboarding?step=modes              any step by name
  *   /dev/onboarding?step=todos&as=editing   as someone editing their care kit
+ * The query string is read in the browser, inside Suspense, so the route
+ * can still prerender.
  */
-export default async function OnboardingPreviewPage({ searchParams }: PageProps<"/dev/onboarding">) {
+export default function OnboardingPreviewPage() {
   if (process.env.NODE_ENV !== "development") notFound();
 
-  const params = await searchParams;
-  const step = isOnboardingStep(params.step) ? params.step : "about";
-  const firstTime = params.as !== "editing";
-
-  return <OnboardingPreview step={step} firstTime={firstTime} />;
+  return (
+    <Suspense fallback={<div className="min-h-dvh" aria-busy="true" />}>
+      <OnboardingPreview />
+    </Suspense>
+  );
 }

@@ -1,12 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Onboarding } from "@/components/Onboarding";
-import { ONBOARDING_STEPS, type OnboardingStep } from "@/lib/onboardingSteps";
+import { isOnboardingStep, ONBOARDING_STEPS, type OnboardingStep } from "@/lib/onboardingSteps";
 import { useAppData } from "@/lib/store";
 
-export function OnboardingPreview({ step, firstTime }: { step: OnboardingStep; firstTime: boolean }) {
+export function OnboardingPreview() {
+  const searchParams = useSearchParams();
+  const requested = searchParams.get("step");
+  const step: OnboardingStep = isOnboardingStep(requested) ? requested : "about";
+  const firstTime = searchParams.get("as") !== "editing";
   const data = useAppData();
   const router = useRouter();
   const as = firstTime ? "first-time" : "editing";
