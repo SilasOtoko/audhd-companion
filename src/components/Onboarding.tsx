@@ -88,18 +88,53 @@ const WELCOME = 0;
 const DONE = STEPS.length + 1;
 const INTRO = DONE + 1;
 
+/** Named steps, used by the dev preview page to jump straight to one. */
+export const ONBOARDING_STEPS = [
+  "about",
+  "welcome",
+  "life-tasks",
+  "recovery",
+  "energy-drains",
+  "todos",
+  "summary",
+  "modes",
+] as const;
+export type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
+
+const STEP_INDEX: Record<OnboardingStep, number> = {
+  about: ABOUT,
+  welcome: WELCOME,
+  "life-tasks": 1,
+  recovery: 2,
+  "energy-drains": 3,
+  todos: 4,
+  summary: DONE,
+  modes: INTRO,
+};
+
+interface OnboardingProps {
+  data: AppData;
+  /** Start on a specific step instead of the usual one. */
+  initialStep?: OnboardingStep;
+  /** Force first-time (true) or editing (false) behavior. Defaults from saved data. */
+  firstTime?: boolean;
+  /** Replaces the normal finish, which marks setup complete. */
+  onFinish?: () => void;
+}
+
 const primaryButton =
   "min-h-12 rounded-full bg-accent px-6 font-semibold text-accent-fg outline-offset-4 focus-visible:outline-3 focus-visible:outline-fg";
 const secondaryButton =
   "min-h-12 rounded-full border-2 border-line px-6 font-semibold outline-offset-4 focus-visible:outline-3 focus-visible:outline-fg";
 
-export function Onboarding({ data }: { data: AppData }) {
+export function Onboarding({ data, initialStep, firstTime, onFinish }: OnboardingProps) {
   const hasSavedLists =
     data.lifeTasks.length + data.recoveryActivities.length + data.energyDrains.length + data.todos.length > 0;
   // First-timers start with the app intro; someone coming back to edit skips ahead.
-  const [step, setStep] = useState(
-    hasSavedLists ? 1 : data.introDone ? WELCOME : ABOUT,
-  );
+  const [step, setStep] = useState(() => {
+    if (initialStep) return STEP_INDEX[initialStep];
+    return hasSavedLists ? 1 : data.introDone ? WELCOME : ABOUT;
+  });
   const headingRef = useRef<HTMLHeadingElement>(null);
   const isFirstRender = useRef(true);
 
@@ -112,9 +147,9 @@ export function Onboarding({ data }: { data: AppData }) {
     headingRef.current?.focus();
   }, [step]);
 
-  const finish = () => finishOnboarding();
+  const finish = () => (onFinish ? onFinish() : finishOnboarding());
   // Editing an existing care kit (not first-time setup): allow leaving at any step.
-  const isEditing = data.introDone;
+  const isEditing = firstTime === undefined ? data.introDone : !firstTime;
   const exitButton = isEditing && (
     <button type="button" onClick={finish} className={secondaryButton}>
       Save edits and exit
@@ -284,10 +319,10 @@ export function Onboarding({ data }: { data: AppData }) {
         <div className="flex flex-wrap gap-3">
           <button
             type="button"
-            onClick={() => (data.introDone ? finish() : setStep(INTRO))}
+            onClick={() => (isEditing ? finish() : setStep(INTRO))}
             className={primaryButton}
           >
-            {data.introDone ? "Done" : "Next"}
+            {isEditing ? "Done" : "Next"}
           </button>
           <button type="button" onClick={() => setStep(STEPS.length)} className={secondaryButton}>
             Back
