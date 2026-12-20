@@ -26,7 +26,8 @@ export function AppShell() {
           <Onboarding data={data} />
         )}
       </main>
-      <ModeToggle mode={data.mode} />
+      {/* Hidden during first-time setup; never hidden in survival mode. */}
+      {(data.introDone || data.mode === "survival") && <ModeToggle mode={data.mode} />}
     </div>
   );
 }

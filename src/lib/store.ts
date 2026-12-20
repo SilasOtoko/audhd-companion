@@ -18,6 +18,7 @@ export function defaultData(): AppData {
     version: 1,
     mode: "functional",
     onboardingComplete: false,
+    introDone: false,
     lifeTasks: [],
     lifeTaskChecks: { date: todayKey(), doneIds: [] },
     recoveryActivities: [],
@@ -34,7 +35,10 @@ function readFromStorage(): AppData {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultData();
-    return { ...defaultData(), ...(JSON.parse(raw) as Partial<AppData>) };
+    const saved = JSON.parse(raw) as Partial<AppData>;
+    // Anyone who finished setup before the intro page existed has seen enough.
+    if (saved.introDone === undefined && saved.onboardingComplete) saved.introDone = true;
+    return { ...defaultData(), ...saved };
   } catch {
     return defaultData();
   }
@@ -130,4 +134,8 @@ export function removeTodo(id: string) {
 
 export function setOnboardingComplete(onboardingComplete: boolean) {
   updateData((data) => ({ ...data, onboardingComplete }));
+}
+
+export function finishOnboarding() {
+  updateData((data) => ({ ...data, onboardingComplete: true, introDone: true }));
 }

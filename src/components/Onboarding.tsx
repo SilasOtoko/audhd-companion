@@ -6,7 +6,7 @@ import {
   addTodo,
   removeItem,
   removeTodo,
-  setOnboardingComplete,
+  finishOnboarding,
   type ItemListKey,
 } from "@/lib/store";
 import type { AppData } from "@/lib/types";
@@ -85,6 +85,7 @@ const STEPS: StepConfig[] = [
 
 const WELCOME = 0;
 const DONE = STEPS.length + 1;
+const INTRO = DONE + 1;
 
 const primaryButton =
   "min-h-12 rounded-full bg-accent px-6 font-semibold text-accent-fg outline-offset-4 focus-visible:outline-3 focus-visible:outline-fg";
@@ -108,7 +109,7 @@ export function Onboarding({ data }: { data: AppData }) {
     headingRef.current?.focus();
   }, [step]);
 
-  const finish = () => setOnboardingComplete(true);
+  const finish = () => finishOnboarding();
 
   if (step === WELCOME) {
     return (
@@ -125,6 +126,66 @@ export function Onboarding({ data }: { data: AppData }) {
         <button type="button" onClick={() => setStep(1)} className={primaryButton}>
           Let&apos;s start
         </button>
+      </div>
+    );
+  }
+
+  if (step === INTRO) {
+    return (
+      <div className="space-y-10">
+        <header className="space-y-3">
+          <h1 ref={headingRef} tabIndex={-1} className="text-3xl font-semibold outline-none">
+            Two modes, one button
+          </h1>
+          <p className="text-lg text-muted">
+            Energy changes from day to day, and even hour to hour. The app changes with it.
+          </p>
+        </header>
+
+        <section className="space-y-2">
+          <h2 className="text-xl font-semibold">Functional mode</h2>
+          <p>
+            For when you have some energy. Update your care kit, chip away at your to-do list, and
+            make decisions ahead of time so hard days are easier. You&apos;re here now.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-xl font-semibold">Survival mode</h2>
+          <p>
+            For when you&apos;re drained. The app strips down to the bare basics, what helps you
+            recover, and things you already decided. Nothing to plan and nothing to catch up on.
+          </p>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-xl font-semibold">The switch</h2>
+          <p>
+            A button at the bottom of every screen switches modes. It&apos;s always in the same
+            spot, takes one tap, and never asks if you&apos;re sure. Switch whenever you notice
+            your energy change, and switch back just as easily.
+          </p>
+          <figure className="space-y-2">
+            <div
+              aria-hidden="true"
+              className="mx-auto flex min-h-14 max-w-sm items-center justify-center rounded-full bg-accent px-8 text-lg font-semibold text-accent-fg"
+            >
+              Switch to survival mode
+            </div>
+            <figcaption className="text-center text-sm text-muted">
+              It looks like this. It appears once you finish here.
+            </figcaption>
+          </figure>
+        </section>
+
+        <div className="flex flex-wrap gap-3">
+          <button type="button" onClick={finish} className={primaryButton}>
+            Got it, take me to the app
+          </button>
+          <button type="button" onClick={() => setStep(DONE)} className={secondaryButton}>
+            Back
+          </button>
+        </div>
       </div>
     );
   }
@@ -153,9 +214,18 @@ export function Onboarding({ data }: { data: AppData }) {
             </li>
           ))}
         </ul>
-        <button type="button" onClick={finish} className={primaryButton}>
-          Done
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => (data.introDone ? finish() : setStep(INTRO))}
+            className={primaryButton}
+          >
+            {data.introDone ? "Done" : "Next"}
+          </button>
+          <button type="button" onClick={() => setStep(STEPS.length)} className={secondaryButton}>
+            Back
+          </button>
+        </div>
       </div>
     );
   }

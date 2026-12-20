@@ -20,6 +20,8 @@ export interface AppData {
   mode: Mode;
   /** True once the person finishes or skips the care kit setup. */
   onboardingComplete: boolean;
+  /** True once the person has seen the page explaining the two modes. */
+  introDone: boolean;
   /** Minimum viable life tasks: the bare minimum for a survival day. */
   lifeTasks: Item[];
   /** Which life tasks were checked off, and on which day. Resets each day. */
