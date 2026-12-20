@@ -2,6 +2,7 @@
 
 import { setOnboardingComplete } from "@/lib/store";
 import type { AppData } from "@/lib/types";
+import { QuoteCard } from "./QuoteCard";
 
 export function FunctionalHome({ data }: { data: AppData }) {
   const careKitCount = data.lifeTasks.length + data.recoveryActivities.length + data.energyDrains.length;
@@ -15,6 +16,8 @@ export function FunctionalHome({ data }: { data: AppData }) {
           You&apos;ve got some energy. Here&apos;s where you can use it. No need to do it all.
         </p>
       </header>
+
+      <QuoteCard mode="functional" />
 
       <ul className="grid gap-4 sm:grid-cols-2">
         <li className="space-y-3 rounded-xl border border-line bg-card p-5">

@@ -2,6 +2,7 @@
 
 import { doneLifeTaskIds, todayKey, toggleLifeTask } from "@/lib/store";
 import type { AppData, Item } from "@/lib/types";
+import { QuoteCard } from "./QuoteCard";
 
 // Shown until the person builds their own list on a functional day.
 const STARTER_LIFE_TASKS: Item[] = [
@@ -47,6 +48,8 @@ export function SurvivalHome({ data }: { data: AppData }) {
         <h1 className="text-3xl font-semibold">Take it easy</h1>
         <p className="text-muted">{encouragementForToday()}</p>
       </header>
+
+      <QuoteCard mode="survival" />
 
       <section aria-labelledby="basics-heading" className="space-y-4">
         <h2 id="basics-heading" className="text-2xl font-semibold">

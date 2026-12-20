@@ -26,6 +26,7 @@ Then open http://localhost:3000.
 - `src/components/FunctionalHome.tsx` — functional mode home
 - `src/components/Onboarding.tsx` — first-run care kit setup (each step skippable)
 - `src/components/ListStep.tsx` — pick-or-type list editor used by onboarding
+- `src/components/QuoteCard.tsx` — quote card: a specific quote, or a random one from `src/data/quotes.ts`
 
 ## Build order
 
