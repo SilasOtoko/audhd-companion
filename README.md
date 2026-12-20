@@ -1,0 +1,35 @@
+# AuDHD Companion
+
+A companion app for AuDHD adults, built around the functional mode / survival mode idea from *The AuDHD Survival System* by Sage Collins.
+
+- **Functional mode:** full tools for setup, a gentle to-do list, and pre-decisions.
+- **Survival mode:** a calm, stripped-down screen with bare-minimum life tasks, recovery ideas, and things already decided.
+
+One button at the bottom of the screen switches modes. Everything is saved in the browser on this device (no accounts yet).
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+## Where things live
+
+- `src/lib/types.ts` — the saved data shape
+- `src/lib/store.ts` — localStorage store and actions (mode, life-task checks)
+- `src/components/AppShell.tsx` — picks the mode layout and sets the palette
+- `src/components/ModeToggle.tsx` — the one-tap mode switch
+- `src/components/SurvivalHome.tsx` — survival mode screen
+- `src/components/FunctionalHome.tsx` — functional mode home
+
+## Build order
+
+1. ~~Scaffold, browser storage~~
+2. ~~Mode switch and the two layouts~~
+3. ~~Survival mode screen~~
+4. Setup pages: life tasks, recovery activities, energy drains, first to-do list
+5. Gentle to-do list with the suggestion screen and shuffle
+6. Pre-decisions, shown on the survival screen

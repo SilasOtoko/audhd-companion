@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* Each mode has its own palette. Survival mode is softer and warmer. */
+:root,
+[data-mode="functional"] {
+  --bg: #f7f7f5;
+  --fg: #1c1c1c;
+  --card: #ffffff;
+  --line: #dcdcd8;
+  --muted: #555555;
+  --accent: #2f5d8a;
+  --accent-fg: #ffffff;
+}
+
+[data-mode="survival"] {
+  --bg: #f3ede4;
+  --fg: #3a3330;
+  --card: #faf6f0;
+  --line: #e2d8cb;
+  --muted: #5e5550;
+  --accent: #6b4f3d;
+  --accent-fg: #faf6f0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root,
+  [data-mode="functional"] {
+    --bg: #111315;
+    --fg: #ececec;
+    --card: #1b1e21;
+    --line: #2e3236;
+    --muted: #a9adb2;
+    --accent: #8fb4dc;
+    --accent-fg: #0f1720;
+  }
+
+  [data-mode="survival"] {
+    --bg: #1f1b19;
+    --fg: #ece4da;
+    --card: #2a2421;
+    --line: #3a322d;
+    --muted: #b8ada3;
+    --accent: #d9b89c;
+    --accent-fg: #1f1b19;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --font-sans: var(--font-geist-sans);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Survival mode stays still: no motion at all. */
+[data-mode="survival"] * {
+  transition: none !important;
+  animation: none !important;
+}
