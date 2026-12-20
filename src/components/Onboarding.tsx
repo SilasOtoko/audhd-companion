@@ -110,6 +110,13 @@ export function Onboarding({ data }: { data: AppData }) {
   }, [step]);
 
   const finish = () => finishOnboarding();
+  // Editing an existing care kit (not first-time setup): allow leaving at any step.
+  const isEditing = data.introDone;
+  const exitButton = isEditing && (
+    <button type="button" onClick={finish} className={secondaryButton}>
+      Save edits and exit
+    </button>
+  );
 
   if (step === WELCOME) {
     return (
@@ -123,9 +130,12 @@ export function Onboarding({ data }: { data: AppData }) {
             minutes. There are four short lists, and you can skip any of them and fill it in later.
           </p>
         </header>
-        <button type="button" onClick={() => setStep(1)} className={primaryButton}>
-          Let&apos;s start
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <button type="button" onClick={() => setStep(1)} className={primaryButton}>
+            Let&apos;s start
+          </button>
+          {exitButton}
+        </div>
       </div>
     );
   }
@@ -268,6 +278,7 @@ export function Onboarding({ data }: { data: AppData }) {
             Back
           </button>
         )}
+        {exitButton}
       </nav>
     </div>
   );
