@@ -26,8 +26,10 @@ export function AppShell() {
           <Onboarding data={data} />
         )}
       </main>
-      {/* Hidden during first-time setup; never hidden in survival mode. */}
-      {(data.introDone || data.mode === "survival") && <ModeToggle mode={data.mode} />}
+      {/* Hidden while setting up or editing the care kit; never hidden in survival mode. */}
+      {(data.mode === "survival" || (data.onboardingComplete && data.introDone)) && (
+        <ModeToggle mode={data.mode} />
+      )}
     </div>
   );
 }
