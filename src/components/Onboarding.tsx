@@ -90,8 +90,6 @@ const primaryButton =
   "min-h-12 rounded-full bg-accent px-6 font-semibold text-accent-fg outline-offset-4 focus-visible:outline-3 focus-visible:outline-fg";
 const secondaryButton =
   "min-h-12 rounded-full border-2 border-line px-6 font-semibold outline-offset-4 focus-visible:outline-3 focus-visible:outline-fg";
-const quietButton =
-  "min-h-11 px-2 text-muted underline outline-offset-4 focus-visible:outline-3 focus-visible:outline-fg";
 
 export function Onboarding({ data }: { data: AppData }) {
   const hasSavedLists =
@@ -121,17 +119,12 @@ export function Onboarding({ data }: { data: AppData }) {
           </h1>
           <p className="text-lg text-muted">
             On a good day, you can set things up so hard days take less thinking. It takes a few
-            minutes, and you can skip any part. You can always come back later.
+            minutes. There are four short lists, and you can skip any of them and fill it in later.
           </p>
         </header>
-        <div className="flex flex-wrap gap-3">
-          <button type="button" onClick={() => setStep(1)} className={primaryButton}>
-            Let&apos;s start
-          </button>
-          <button type="button" onClick={finish} className={secondaryButton}>
-            Skip for now
-          </button>
-        </div>
+        <button type="button" onClick={() => setStep(1)} className={primaryButton}>
+          Let&apos;s start
+        </button>
       </div>
     );
   }
@@ -205,9 +198,6 @@ export function Onboarding({ data }: { data: AppData }) {
             Back
           </button>
         )}
-        <button type="button" onClick={finish} className={quietButton}>
-          {hasSavedLists ? "Save and exit" : "Skip the rest"}
-        </button>
       </nav>
     </div>
   );

@@ -32,6 +32,6 @@ Then open http://localhost:3000.
 1. ~~Scaffold, browser storage~~
 2. ~~Mode switch and the two layouts~~
 3. ~~Survival mode screen~~
-4. ~~Onboarding: life tasks, recovery activities, energy drains, first to-do list (skippable)~~
+4. ~~Onboarding: life tasks, recovery activities, energy drains, first to-do list (each step skippable)~~
 5. Gentle to-do list with the suggestion screen and shuffle
 6. Pre-decisions, shown on the survival screen
